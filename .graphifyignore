@@ -1,0 +1,12 @@
+# Generated/build artifacts
+_site/
+graphify-out/
+.jekyll-cache/
+.sass-cache/
+.cache/
+cache/
+node_modules/
+vendor/
+.agents/
+.context/
+static/images/
