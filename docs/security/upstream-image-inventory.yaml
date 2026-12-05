@@ -1,0 +1,16 @@
+# Upstream software inventory
+# One item per upstream software/image reference.
+# Keep `name` stable; update `current_ref`, `last_reviewed`, and `notes` on change.
+
+- name: ghcr.io/example/service
+  type: upstream-digest-pinned
+  source_refs:
+    - Dockerfile:1
+    - deploy/k8s/app.yaml:17
+  current_ref: ghcr.io/example/service@sha256:<digest>
+  channel_policy: digest-locked
+  owner: team-or-person
+  review_cadence: monthly
+  last_reviewed: YYYY-MM-DD
+  risk_tier: medium
+  notes: baseline entry
