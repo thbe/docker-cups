@@ -39,6 +39,16 @@ Do not add tool-specific agent dirs at repository root:
 - Test (full): <project-full-test-command>
 - Security scan: <project-security-command>
 
+
+## Branch and CI Governance Baseline
+- Protect default branch (`main`/`master`): no force-push, no deletion, PR required, resolved conversations, required checks passing.
+- For production-flagged repos with 4-eye capability: require >=1 non-author approval.
+- Solo/non-production repos may allow owner-merge with recorded rationale in PR.
+- Document workflow trigger scope explicitly (`push` branches, `pull_request` target branches, and manual/release events).
+- Do not assume commit-subject prefixes route workflows unless implemented and documented in workflow code.
+- Keep merge-blocking checks stable; third-party dependent checks (for example external-link validation) must be advisory/scheduled/manual unless proven stable.
+- For policy details and rollout/exception handling, see `docs/security/branch-ci-governance-policy.md` and `docs/agents/workflows.md`.
+
 ## Verification Policy
 - Behavior-preserving changes: run static checks/lint/type checks for changed scope.
 - Behavior changes: run targeted tests covering changed behavior and direct callers.
